@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/error/failure.dart';
+import '../../../../core/motion/app_motion.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/notice.dart';
 import '../providers/notice_filter.dart';
@@ -158,16 +159,21 @@ class _NoticesContent extends ConsumerWidget {
                         const SizedBox(height: AppSpacing.md),
                     itemBuilder: (context, index) {
                       final notice = notices[index];
-                      return NoticeCard(
+                      return MotionEntrance(
                         key: ValueKey(notice.id),
-                        notice: notice,
-                        expanded: state?.expandedId == notice.id,
-                        pending: state?.isPending(notice.id) ?? false,
-                        onTap: () => notifier.openNotice(notice.id),
-                        onSwipe: (markRead) {
-                          if (markRead == notice.isRead) return;
-                          notifier.toggleReadFromSwipe(notice.id);
-                        },
+                        index: index,
+                        child: NoticeCard(
+                          notice: notice,
+                          expanded: state?.expandedId == notice.id,
+                          pending: state?.isPending(notice.id) ?? false,
+                          index: index,
+                          bulkReadChange: state?.isMarkingAll ?? false,
+                          onTap: () => notifier.openNotice(notice.id),
+                          onSwipe: (markRead) {
+                            if (markRead == notice.isRead) return;
+                            notifier.toggleReadFromSwipe(notice.id);
+                          },
+                        ),
                       );
                     },
                   ),

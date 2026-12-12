@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/motion/app_motion.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/notice.dart';
 import '../providers/notice_filter.dart';
@@ -74,24 +75,29 @@ class _FilterChip extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 
-    return ChoiceChip(
-      label: Text(
-        label,
-        style: theme.textTheme.labelLarge?.copyWith(
-          color: selected ? scheme.onPrimary : scheme.onSurface,
-          fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+    return PopOnChange(
+      trigger: selected,
+      peak: 1.035,
+      duration: AppMotion.chipPop,
+      child: ChoiceChip(
+        label: Text(
+          label,
+          style: theme.textTheme.labelLarge?.copyWith(
+            color: selected ? scheme.onPrimary : scheme.onSurface,
+            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+          ),
         ),
+        selected: selected,
+        onSelected: onSelected,
+        showCheckmark: false,
+        selectedColor: scheme.primary,
+        backgroundColor: scheme.surface,
+        side: BorderSide(
+          color: selected ? scheme.primary : scheme.outlineVariant,
+        ),
+        shape: const StadiumBorder(),
+        labelPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
       ),
-      selected: selected,
-      onSelected: onSelected,
-      showCheckmark: false,
-      selectedColor: scheme.primary,
-      backgroundColor: scheme.surface,
-      side: BorderSide(
-        color: selected ? scheme.primary : scheme.outlineVariant,
-      ),
-      shape: const StadiumBorder(),
-      labelPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
     );
   }
 }
