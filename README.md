@@ -74,7 +74,7 @@ brief asks) while writes take 650 ms so optimistic updates feel instant.
 Must have:
 - Notices fetched through a repository from a mock API (`assets/mock/notices.json`) — `MockNoticesApi` implements Dio's `HttpClientAdapter`, so the real Dio pipeline is exercised.
 - 12 notices, English + Bangla, categories, times and read flags.
-- All / Unread filter chips plus an unread count badge; pull to refresh. The read filter and the category filter are independent, so "All + Classes" is reachable.
+- All / Unread filter chips plus an unread count badge; pull to refresh. The chips are a single choice — All, Unread, or one category at a time; tapping the active category goes back to All.
 - Tap expands the card in place and marks it read instantly; the badge counts down at once.
 - Optimistic **Mark all read** and per-notice writes, both with rollback + Retry snackbar. Double taps are blocked per notice and while marking all.
 - Unread is obvious without colour alone: bold title, "New" text pill, left accent bar and a read/unread semantics label. Read cards fade back.

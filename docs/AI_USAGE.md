@@ -83,14 +83,25 @@ What changed in this round:
 
 - The history was rewritten into one commit per layer/step instead of three
   bundles, and new work is committed step by step from here.
-- Category chips no longer get cleared when "All" is tapped: the read filter
-  (All/Unread) and the category filter are independent.
+- Category chips no longer get cleared when "All" is tapped. (This made both axes
+  independent, which round 6 replaced with a single-choice chip row.)
 - Debug switches now reload the list immediately, so the empty and error states
   are one tap away instead of hidden behind a manual reload.
 - The loading skeleton derives its row count from the viewport, so it covers the
   whole page.
 - The error state is centred against the whole screen rather than the area under
   the app bar.
+
+### 6 — Filter chips must be a single choice
+
+> "restart the app
+>
+> and category still not fix one can selected at a time
+> now its a mess fix"
+
+The previous round made the read filter and the category filter independent,
+which left two chips highlighted at once. The chips are now a single selection:
+All, Unread, or exactly one category, and picking any of them clears the others.
 
 ## What the AI did, and how it was checked
 
