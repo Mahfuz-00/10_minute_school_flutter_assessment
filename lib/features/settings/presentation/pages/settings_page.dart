@@ -19,6 +19,18 @@ class SettingsPage extends ConsumerWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 
+    // The switches are mutually exclusive, so applying one can change how the
+    // list loads. Reload only when that load behaviour actually changed.
+    void applyFlagChange(VoidCallback change) {
+      final before = ref.read(debugFlagsProvider);
+      change();
+      final after = ref.read(debugFlagsProvider);
+      if (before.failLoad != after.failLoad ||
+          before.returnEmpty != after.returnEmpty) {
+        ref.read(noticesControllerProvider.notifier).reload();
+      }
+    }
+
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('settings_title'))),
       body: ListView(
@@ -107,29 +119,27 @@ class SettingsPage extends ConsumerWidget {
                   title: Text(context.tr('debug_fail_load')),
                   value: flags.failLoad,
                   activeThumbColor: scheme.primary,
-                  onChanged: (value) {
-                    flagsNotifier.setFailLoad(value: value);
-                    // Sticky mode: on to land on the error state, off to recover.
-                    ref.read(noticesControllerProvider.notifier).reload();
-                  },
+                  onChanged: (value) => applyFlagChange(
+                    () => flagsNotifier.setFailLoad(value: value),
+                  ),
                 ),
                 SwitchListTile.adaptive(
                   contentPadding: EdgeInsets.zero,
                   title: Text(context.tr('debug_fail_next_save')),
                   value: flags.failNextSave,
                   activeThumbColor: scheme.primary,
-                  onChanged: (value) =>
-                      flagsNotifier.setFailNextSave(value: value),
+                  onChanged: (value) => applyFlagChange(
+                    () => flagsNotifier.setFailNextSave(value: value),
+                  ),
                 ),
                 SwitchListTile.adaptive(
                   contentPadding: EdgeInsets.zero,
                   title: Text(context.tr('debug_return_empty')),
                   value: flags.returnEmpty,
                   activeThumbColor: scheme.primary,
-                  onChanged: (value) {
-                    flagsNotifier.setReturnEmpty(value: value);
-                    ref.read(noticesControllerProvider.notifier).reload();
-                  },
+                  onChanged: (value) => applyFlagChange(
+                    () => flagsNotifier.setReturnEmpty(value: value),
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 FilledButton.tonalIcon(

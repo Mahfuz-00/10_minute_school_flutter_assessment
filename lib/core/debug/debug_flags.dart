@@ -5,6 +5,9 @@ part 'debug_flags.freezed.dart';
 part 'debug_flags.g.dart';
 
 /// The debug switches that drive the mock API's failure paths.
+///
+/// They are mutually exclusive: turning one on clears the rest, so exactly one
+/// failure mode is active at a time.
 @freezed
 abstract class DebugFlagsState with _$DebugFlagsState {
   const factory DebugFlagsState({
@@ -42,15 +45,18 @@ class DebugFlags extends _$DebugFlags implements MockApiControl {
   @override
   bool get returnEmpty => state.returnEmpty;
 
-  void setFailLoad({required bool value}) =>
-      state = state.copyWith(failLoad: value);
+  void setFailLoad({required bool value}) => state = value
+      ? const DebugFlagsState(failLoad: true)
+      : const DebugFlagsState();
 
-  void setFailNextSave({required bool value}) =>
-      state = state.copyWith(failNextSave: value);
+  void setFailNextSave({required bool value}) => state = value
+      ? const DebugFlagsState(failNextSave: true)
+      : const DebugFlagsState();
 
-  void setReturnEmpty({required bool value}) =>
-      state = state.copyWith(returnEmpty: value);
+  void setReturnEmpty({required bool value}) => state = value
+      ? const DebugFlagsState(returnEmpty: true)
+      : const DebugFlagsState();
 
   @override
-  void consumeSaveFailure() => state = state.copyWith(failNextSave: false);
+  void consumeSaveFailure() => state = const DebugFlagsState();
 }

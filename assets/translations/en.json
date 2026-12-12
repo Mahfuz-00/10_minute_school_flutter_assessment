@@ -56,7 +56,7 @@
   "settings_language_en": "English",
   "settings_language_bn": "বাংলা",
   "settings_debug": "Debug switches",
-  "settings_debug_hint": "Fail loads keeps failing until switched off. Fail next save and the empty list apply to the next request.",
+  "settings_debug_hint": "One switch at a time. Fail loads and the empty list stay on until switched off; fail next save applies once.",
   "debug_fail_load": "Fail loads",
   "debug_fail_next_save": "Fail next save",
   "debug_return_empty": "Return an empty list",
