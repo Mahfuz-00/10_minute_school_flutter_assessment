@@ -53,7 +53,8 @@ flutter test             # 12 tests pass
 
 ## Trying the states (debug panel)
 
-Gear icon → **Debug switches**:
+Gear icon → **Debug switches**. Only one switch is active at a time — turning
+one on clears the others:
 
 | Switch | What it does |
 | --- | --- |

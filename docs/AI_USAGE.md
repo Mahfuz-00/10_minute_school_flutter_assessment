@@ -113,6 +113,15 @@ looked like a dead toggle. Load failure is now a sticky mode ("Fail loads"): the
 switch stays on, every load fails, and turning it off reloads and recovers.
 "Fail next save" stays one-shot so the rollback + Retry demo still works.
 
+### 8 — Only one debug switch at a time
+
+> "only one toggle at time if any"
+
+The three switches are now mutually exclusive: turning one on clears the others,
+so the mock is never in two failure modes at once. A new unit test
+(`test/debug_flags_test.dart`) locks the behaviour, and the list reloads only
+when the load behaviour actually changes.
+
 ## What the AI did, and how it was checked
 
 | Area | AI contribution | Verification |
