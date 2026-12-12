@@ -103,6 +103,16 @@ The previous round made the read filter and the category filter independent,
 which left two chips highlighted at once. The chips are now a single selection:
 All, Unread, or exactly one category, and picking any of them clears the others.
 
+### 7 — "fail next load" switch did nothing
+
+> "fail next load toggle is not working"
+
+The switch armed a one-shot failure, but toggling it also triggered a reload, so
+the flag was consumed about 100 ms later and the switch snapped back off — it
+looked like a dead toggle. Load failure is now a sticky mode ("Fail loads"): the
+switch stays on, every load fails, and turning it off reloads and recovers.
+"Fail next save" stays one-shot so the rollback + Retry demo still works.
+
 ## What the AI did, and how it was checked
 
 | Area | AI contribution | Verification |

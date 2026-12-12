@@ -57,9 +57,9 @@ Gear icon → **Debug switches**:
 
 | Switch | What it does |
 | --- | --- |
-| Fail next load | Reloads and the `GET /notices` throws once, so you land on the error state (Retry then succeeds) |
-| Fail next save | The next `POST` throws once, so the optimistic write rolls back and the snackbar offers Retry |
-| Return an empty list | Reloads and the `GET` answers `{ "notices": [] }` |
+| Fail loads | Sticky: every `GET /notices` fails until you switch it off, so the error state stays put. Switching it off reloads and recovers. |
+| Fail next save | One shot: the next `POST` throws, so the optimistic write rolls back and the snackbar offers Retry. |
+| Return an empty list | Sticky: `GET` answers `{ "notices": [] }` until you switch it off. |
 | Reload notices | Re-runs the load with skeletons |
 | Reset saved read state | Clears the persisted read flags like a fresh install |
 
