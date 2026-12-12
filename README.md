@@ -48,7 +48,7 @@ Checks used before committing:
 ```bash
 dart format lib test
 flutter analyze          # No issues found!
-flutter test             # 12 tests pass
+flutter test             # 20 tests pass
 ```
 
 ## Trying the states (debug panel)
@@ -89,6 +89,31 @@ Bonus:
 - Attachment chip on notices that have a link (tap copies the link).
 - Debug switches for the failure paths.
 - Bangla + English, light + dark theme.
+
+## Motion
+
+The animation pass is motion only — no state or layout behaviour changed. Timings
+and curves live in `lib/core/motion/app_motion.dart` (nothing longer than 400 ms,
+two curves), and every one of them is skipped when the platform asks for reduced
+motion (`MediaQuery.disableAnimations`).
+
+| Where | Motion |
+| --- | --- |
+| Card expands | Body grows over 300 ms and its copy fades in behind it |
+| Card becomes read | One 240 ms controller drives the accent bar to zero, the "New" pill scaling away, and the title/icon/border tint |
+| Mark all read | Same read transition, staggered 55 ms per row so the list reads as a wave |
+| Unread badge | The count bumps the pill and cross-fades the label |
+| Filter chips | The selected chip overshoots 3.5% then settles |
+| List | Rows fade up 10 px, 45 ms apart, when they first appear |
+| Skeletons | A highlight sweeps across the rows every 1.25 s instead of a pulse |
+| Empty / error | The tinted circle scales in from 0.86, the copy follows 40 ms later |
+| Snackbar | Material's slide-up with the themed floating bar |
+| Swipe | Snap-back over 260 ms, then the undo offer |
+| Settings route | 320 ms slide + fade via `CustomTransitionPage` |
+
+`test/motion_test.dart` pumps real frames and asserts intermediate values: a card
+caught mid-fade, a row still waiting for its turn in the wave, and a shimmer that
+keeps scheduling frames.
 
 ## Architecture
 

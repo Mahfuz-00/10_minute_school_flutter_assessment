@@ -122,6 +122,27 @@ so the mock is never in two failure modes at once. A new unit test
 (`test/debug_flags_test.dart`) locks the behaviour, and the list reloads only
 when the load behaviour actually changes.
 
+### 9 — Motion pass, preview first
+
+> "everything is good now
+>
+> add animation in appropriate spaces
+> let me know first
+>
+> if you can show me in artifact before implementation"
+
+Asked for a reviewable preview before any code: the agent published an
+interactive HTML artifact (eleven animations, each with a toggle and a replay
+button, plus the timing/curve it would use in Flutter) and waited for approval.
+
+### 10 — Implementation scope
+
+> "implement all but just animation; logic and UI will stay as is"
+
+All eleven were implemented as motion only: shared durations and curves in
+`lib/core/motion/app_motion.dart`, a reduced-motion escape hatch, and a widget
+test file that pumps frames and asserts intermediate values.
+
 ## What the AI did, and how it was checked
 
 | Area | AI contribution | Verification |
