@@ -8,19 +8,23 @@ part 'debug_flags.g.dart';
 @freezed
 abstract class DebugFlagsState with _$DebugFlagsState {
   const factory DebugFlagsState({
-    @Default(false) bool failNextLoad,
+    @Default(false) bool failLoad,
     @Default(false) bool failNextSave,
-    @Default(false) returnEmpty,
+    @Default(false) bool returnEmpty,
   }) = _DebugFlagsState;
 }
 
-/// Read/consume seam the mock adapter talks to, so the data layer never
-/// depends on the presentation layer.
+/// Seam the mock adapter talks to, so the data layer never depends on the
+/// presentation layer.
 abstract interface class MockApiControl {
-  bool get failNextLoad;
+  /// Sticky: every load fails until the switch is turned off.
+  bool get failLoad;
+
+  /// One shot: the next save fails, then this clears itself.
   bool get failNextSave;
+
   bool get returnEmpty;
-  void consumeLoadFailure();
+
   void consumeSaveFailure();
 }
 
@@ -30,7 +34,7 @@ class DebugFlags extends _$DebugFlags implements MockApiControl {
   DebugFlagsState build() => const DebugFlagsState();
 
   @override
-  bool get failNextLoad => state.failNextLoad;
+  bool get failLoad => state.failLoad;
 
   @override
   bool get failNextSave => state.failNextSave;
@@ -38,17 +42,14 @@ class DebugFlags extends _$DebugFlags implements MockApiControl {
   @override
   bool get returnEmpty => state.returnEmpty;
 
-  void setFailNextLoad({required bool value}) =>
-      state = state.copyWith(failNextLoad: value);
+  void setFailLoad({required bool value}) =>
+      state = state.copyWith(failLoad: value);
 
   void setFailNextSave({required bool value}) =>
       state = state.copyWith(failNextSave: value);
 
   void setReturnEmpty({required bool value}) =>
       state = state.copyWith(returnEmpty: value);
-
-  @override
-  void consumeLoadFailure() => state = state.copyWith(failNextLoad: false);
 
   @override
   void consumeSaveFailure() => state = state.copyWith(failNextSave: false);

@@ -77,8 +77,10 @@ class MockNoticesApi implements HttpClientAdapter {
   }
 
   Future<ResponseBody> _handleList(RequestOptions options) async {
-    if (control.failNextLoad) {
-      control.consumeLoadFailure();
+    if (control.failLoad) {
+      // Sticky on purpose: the switch stays on and every load keeps failing
+      // until it is turned off, which is what makes the error state easy to
+      // inspect (turning it off reloads and recovers).
       throw DioException(
         requestOptions: options,
         type: DioExceptionType.connectionError,

@@ -104,13 +104,12 @@ class SettingsPage extends ConsumerWidget {
                 const SizedBox(height: AppSpacing.sm),
                 SwitchListTile.adaptive(
                   contentPadding: EdgeInsets.zero,
-                  title: Text(context.tr('debug_fail_next_load')),
-                  value: flags.failNextLoad,
+                  title: Text(context.tr('debug_fail_load')),
+                  value: flags.failLoad,
                   activeThumbColor: scheme.primary,
                   onChanged: (value) {
-                    flagsNotifier.setFailNextLoad(value: value);
-                    // Apply straight away: turn it on to land on the error
-                    // state, off to recover.
+                    flagsNotifier.setFailLoad(value: value);
+                    // Sticky mode: on to land on the error state, off to recover.
                     ref.read(noticesControllerProvider.notifier).reload();
                   },
                 ),

@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$DebugFlagsState {
 
- bool get failNextLoad; bool get failNextSave; dynamic get returnEmpty;
+ bool get failLoad; bool get failNextSave; bool get returnEmpty;
 /// Create a copy of DebugFlagsState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $DebugFlagsStateCopyWith<DebugFlagsState> get copyWith => _$DebugFlagsStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DebugFlagsState&&(identical(other.failNextLoad, failNextLoad) || other.failNextLoad == failNextLoad)&&(identical(other.failNextSave, failNextSave) || other.failNextSave == failNextSave)&&const DeepCollectionEquality().equals(other.returnEmpty, returnEmpty));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DebugFlagsState&&(identical(other.failLoad, failLoad) || other.failLoad == failLoad)&&(identical(other.failNextSave, failNextSave) || other.failNextSave == failNextSave)&&(identical(other.returnEmpty, returnEmpty) || other.returnEmpty == returnEmpty));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,failNextLoad,failNextSave,const DeepCollectionEquality().hash(returnEmpty));
+int get hashCode => Object.hash(runtimeType,failLoad,failNextSave,returnEmpty);
 
 @override
 String toString() {
-  return 'DebugFlagsState(failNextLoad: $failNextLoad, failNextSave: $failNextSave, returnEmpty: $returnEmpty)';
+  return 'DebugFlagsState(failLoad: $failLoad, failNextSave: $failNextSave, returnEmpty: $returnEmpty)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $DebugFlagsStateCopyWith<$Res>  {
   factory $DebugFlagsStateCopyWith(DebugFlagsState value, $Res Function(DebugFlagsState) _then) = _$DebugFlagsStateCopyWithImpl;
 @useResult
 $Res call({
- bool failNextLoad, bool failNextSave, dynamic returnEmpty
+ bool failLoad, bool failNextSave, bool returnEmpty
 });
 
 
@@ -62,12 +62,12 @@ class _$DebugFlagsStateCopyWithImpl<$Res>
 
 /// Create a copy of DebugFlagsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? failNextLoad = null,Object? failNextSave = null,Object? returnEmpty = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? failLoad = null,Object? failNextSave = null,Object? returnEmpty = null,}) {
   return _then(_self.copyWith(
-failNextLoad: null == failNextLoad ? _self.failNextLoad : failNextLoad // ignore: cast_nullable_to_non_nullable
+failLoad: null == failLoad ? _self.failLoad : failLoad // ignore: cast_nullable_to_non_nullable
 as bool,failNextSave: null == failNextSave ? _self.failNextSave : failNextSave // ignore: cast_nullable_to_non_nullable
-as bool,returnEmpty: freezed == returnEmpty ? _self.returnEmpty : returnEmpty // ignore: cast_nullable_to_non_nullable
-as dynamic,
+as bool,returnEmpty: null == returnEmpty ? _self.returnEmpty : returnEmpty // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -152,10 +152,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool failNextLoad,  bool failNextSave,  dynamic returnEmpty)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool failLoad,  bool failNextSave,  bool returnEmpty)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DebugFlagsState() when $default != null:
-return $default(_that.failNextLoad,_that.failNextSave,_that.returnEmpty);case _:
+return $default(_that.failLoad,_that.failNextSave,_that.returnEmpty);case _:
   return orElse();
 
 }
@@ -173,10 +173,10 @@ return $default(_that.failNextLoad,_that.failNextSave,_that.returnEmpty);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool failNextLoad,  bool failNextSave,  dynamic returnEmpty)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool failLoad,  bool failNextSave,  bool returnEmpty)  $default,) {final _that = this;
 switch (_that) {
 case _DebugFlagsState():
-return $default(_that.failNextLoad,_that.failNextSave,_that.returnEmpty);case _:
+return $default(_that.failLoad,_that.failNextSave,_that.returnEmpty);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -193,10 +193,10 @@ return $default(_that.failNextLoad,_that.failNextSave,_that.returnEmpty);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool failNextLoad,  bool failNextSave,  dynamic returnEmpty)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool failLoad,  bool failNextSave,  bool returnEmpty)?  $default,) {final _that = this;
 switch (_that) {
 case _DebugFlagsState() when $default != null:
-return $default(_that.failNextLoad,_that.failNextSave,_that.returnEmpty);case _:
+return $default(_that.failLoad,_that.failNextSave,_that.returnEmpty);case _:
   return null;
 
 }
@@ -208,12 +208,12 @@ return $default(_that.failNextLoad,_that.failNextSave,_that.returnEmpty);case _:
 
 
 class _DebugFlagsState implements DebugFlagsState {
-  const _DebugFlagsState({this.failNextLoad = false, this.failNextSave = false, this.returnEmpty = false});
+  const _DebugFlagsState({this.failLoad = false, this.failNextSave = false, this.returnEmpty = false});
   
 
-@override@JsonKey() final  bool failNextLoad;
+@override@JsonKey() final  bool failLoad;
 @override@JsonKey() final  bool failNextSave;
-@override@JsonKey() final  dynamic returnEmpty;
+@override@JsonKey() final  bool returnEmpty;
 
 /// Create a copy of DebugFlagsState
 /// with the given fields replaced by the non-null parameter values.
@@ -225,16 +225,16 @@ _$DebugFlagsStateCopyWith<_DebugFlagsState> get copyWith => __$DebugFlagsStateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DebugFlagsState&&(identical(other.failNextLoad, failNextLoad) || other.failNextLoad == failNextLoad)&&(identical(other.failNextSave, failNextSave) || other.failNextSave == failNextSave)&&const DeepCollectionEquality().equals(other.returnEmpty, returnEmpty));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DebugFlagsState&&(identical(other.failLoad, failLoad) || other.failLoad == failLoad)&&(identical(other.failNextSave, failNextSave) || other.failNextSave == failNextSave)&&(identical(other.returnEmpty, returnEmpty) || other.returnEmpty == returnEmpty));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,failNextLoad,failNextSave,const DeepCollectionEquality().hash(returnEmpty));
+int get hashCode => Object.hash(runtimeType,failLoad,failNextSave,returnEmpty);
 
 @override
 String toString() {
-  return 'DebugFlagsState(failNextLoad: $failNextLoad, failNextSave: $failNextSave, returnEmpty: $returnEmpty)';
+  return 'DebugFlagsState(failLoad: $failLoad, failNextSave: $failNextSave, returnEmpty: $returnEmpty)';
 }
 
 
@@ -245,7 +245,7 @@ abstract mixin class _$DebugFlagsStateCopyWith<$Res> implements $DebugFlagsState
   factory _$DebugFlagsStateCopyWith(_DebugFlagsState value, $Res Function(_DebugFlagsState) _then) = __$DebugFlagsStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool failNextLoad, bool failNextSave, dynamic returnEmpty
+ bool failLoad, bool failNextSave, bool returnEmpty
 });
 
 
@@ -262,12 +262,12 @@ class __$DebugFlagsStateCopyWithImpl<$Res>
 
 /// Create a copy of DebugFlagsState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? failNextLoad = null,Object? failNextSave = null,Object? returnEmpty = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? failLoad = null,Object? failNextSave = null,Object? returnEmpty = null,}) {
   return _then(_DebugFlagsState(
-failNextLoad: null == failNextLoad ? _self.failNextLoad : failNextLoad // ignore: cast_nullable_to_non_nullable
+failLoad: null == failLoad ? _self.failLoad : failLoad // ignore: cast_nullable_to_non_nullable
 as bool,failNextSave: null == failNextSave ? _self.failNextSave : failNextSave // ignore: cast_nullable_to_non_nullable
-as bool,returnEmpty: freezed == returnEmpty ? _self.returnEmpty : returnEmpty // ignore: cast_nullable_to_non_nullable
-as dynamic,
+as bool,returnEmpty: null == returnEmpty ? _self.returnEmpty : returnEmpty // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

@@ -96,8 +96,8 @@ void main() {
     expect(response.data!['updated'], 1);
   });
 
-  test('fail next load throws once and clears itself', () async {
-    flags.failNextLoad = true;
+  test('fail loads keeps failing until the switch is turned off', () async {
+    flags.failLoad = true;
 
     await expectLater(
       dio.get<Map<String, dynamic>>('/notices'),
@@ -110,7 +110,13 @@ void main() {
       ),
     );
 
-    expect(flags.failNextLoad, isFalse);
+    // Sticky: a second request still fails, so the error state can be inspected.
+    await expectLater(
+      dio.get<Map<String, dynamic>>('/notices'),
+      throwsA(isA<DioException>()),
+    );
+
+    flags.failLoad = false;
     final response = await dio.get<Map<String, dynamic>>('/notices');
     expect(response.statusCode, 200);
   });
@@ -123,6 +129,8 @@ void main() {
       dio.post<Map<String, dynamic>>('/notices/n_1/read'),
       throwsA(isA<DioException>()),
     );
+
+    expect(flags.failNextSave, isFalse, reason: 'only the next save fails');
 
     final response = await dio.get<Map<String, dynamic>>('/notices');
     final notices = response.data!['notices'] as List<dynamic>;
@@ -140,16 +148,13 @@ void main() {
 
 class _FakeFlags implements MockApiControl {
   @override
-  bool failNextLoad = false;
+  bool failLoad = false;
 
   @override
   bool failNextSave = false;
 
   @override
   bool returnEmpty = false;
-
-  @override
-  void consumeLoadFailure() => failNextLoad = false;
 
   @override
   void consumeSaveFailure() => failNextSave = false;

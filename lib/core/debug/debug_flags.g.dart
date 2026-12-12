@@ -41,7 +41,7 @@ final class DebugFlagsProvider
   }
 }
 
-String _$debugFlagsHash() => r'398c1fc4de5473b8eaa69ebe665ffeb9272f47e4';
+String _$debugFlagsHash() => r'b3121ac04e30f86d663ce8fdcab50fd488450b88';
 
 abstract class _$DebugFlags extends $Notifier<DebugFlagsState> {
   DebugFlagsState build();
