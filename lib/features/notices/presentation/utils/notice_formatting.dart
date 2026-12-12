@@ -7,10 +7,14 @@ String categoryLabel(BuildContext context, NoticeCategory category) =>
     context.tr('category_${category.name}');
 
 String noticeTitle(BuildContext context, Notice notice) =>
-    context.locale.languageCode == 'bn' ? notice.titleBn : notice.titleEn;
+    Localizations.localeOf(context).languageCode == 'bn'
+    ? notice.titleBn
+    : notice.titleEn;
 
 String noticeBody(BuildContext context, Notice notice) =>
-    context.locale.languageCode == 'bn' ? notice.bodyBn : notice.bodyEn;
+    Localizations.localeOf(context).languageCode == 'bn'
+    ? notice.bodyBn
+    : notice.bodyEn;
 
 /// "Just now", "12 min ago", "3 h ago", "Yesterday", or a weekday name.
 String relativeTimeLabel(
@@ -53,7 +57,7 @@ String relativeTimeLabel(
 
 /// Bangla reads naturally with Bangla digits in counts.
 String localizedCount(BuildContext context, int value) {
-  if (context.locale.languageCode != 'bn') return '$value';
+  if (Localizations.localeOf(context).languageCode != 'bn') return '$value';
   const digits = <String>['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
   return '$value'.split('').map((char) {
     final parsed = int.tryParse(char);
