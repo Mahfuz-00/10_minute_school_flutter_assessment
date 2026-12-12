@@ -35,9 +35,9 @@ class NoticeFilterBar extends StatelessWidget {
         children: [
           _FilterChip(
             label: context.tr('filter_all'),
-            // All/Unread only control the read filter; picking a category is
-            // independent, so "All + Classes" is a reachable combination.
-            selected: value.filter == NoticesFilter.all,
+            // One selection at a time: All only wins when no category is set.
+            selected:
+                value.filter == NoticesFilter.all && value.category == null,
             onSelected: (_) => onSelectFilter(NoticesFilter.all),
           ),
           _FilterChip(
